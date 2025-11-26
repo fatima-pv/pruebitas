@@ -81,17 +81,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/programas/albergue/*").hasRole("ALBERGUE")
                         .requestMatchers(HttpMethod.DELETE, "/programas/albergue/*/inscripcion").hasRole("ALBERGUE")
 
-
                         // ============ AUTHENTICATED ENDPOINTS ============
                         .requestMatchers(HttpMethod.POST, "/programas").authenticated()
                         .requestMatchers(HttpMethod.POST, "/programas/*/inscripcion").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/programas/*/inscripciones").authenticated()
                         // Everything else requires authentication
-                        .anyRequest().authenticated()
-                )
+                        .anyRequest().authenticated())
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                )
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
@@ -101,9 +98,15 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
+
+        // Vercel deployments (production and preview)
+        config.addAllowedOriginPattern("https://*.vercel.app");
+
+        // Local development
         config.addAllowedOrigin("http://localhost:5174");
         config.addAllowedOrigin("http://localhost:5173");
         config.addAllowedOrigin("http://localhost:3000");
+
         config.addAllowedHeader("*");
         config.addAllowedMethod("*");
         config.setAllowCredentials(true);

@@ -1,0 +1,14 @@
+target/
+.mvn/
+.git/
+.gitignore
+.idea/
+*.iml
+*.md
+.env
+.env.local
+*.log
+.DS_Store
+docker-compose.yml
+postman_collection.json
+entidadrelacion.jpg
